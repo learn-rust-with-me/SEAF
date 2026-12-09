@@ -1,0 +1,15 @@
+# Templates are pinned by Git blob SHA and copied without modifications.
+repository = "https://github.com/github/spec-kit"
+release = "v1.4.9"
+package = "specify-cli"
+version = "1.4.9"
+license = "MIT"
+license_blob_sha = "28a50fa22639e32febe14e4ffc7a732b0ba8c90a"
+cli_installed = false
+
+[template_blobs]
+"spec-template.md" = "ceb28776215a098e977650ac090c785dcbf53651"
+"plan-template.md" = "36f2eab16880bac670fe43cbe7ef2b9bc8c3aa2f"
+"tasks-template.md" = "7fff087cc5a3c51a889d865fd9126607a032d233"
+"constitution-template.md" = "a4670ff46919b276a4c9663b4ca51830108fcfc0"
+"checklist-template.md" = "9d1e801c3e168869a04ab60c66ca0dae4a77614f"

@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_TEST_VECTORS_ONLY",
+  "purpose": "Proposed examples for review before T007/T008. Inputs are inert data, not signed policy, real authority, or executable actions. Expected outcomes are design expectations, not test results.",
+  "conventions": {
+    "identifier": "Proposed opaque ASCII UUID canonical lowercase form; later review required.",
+    "sha256": "64 lowercase hexadecimal characters, with explicit algorithm field.",
+    "time": "Integer UTC epoch seconds; expiry is exclusive. Test timestamps are synthetic.",
+    "payload_limit_bytes": 65536,
+    "field_limit_bytes": 256,
+    "limits_status": "Proposed, not active runtime limits."
+  },
+  "cases": [
+    {
+      "id": "CV-01",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "schema_version": 1,
+            "job_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "app"
+          },
+          "expect": "VALID_SHAPE_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "CV-02",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "schema_version": 0
+          },
+          "expect": "REJECT_UNSUPPORTED_SCHEMA"
+        },
+        {
+          "input": {
+            "schema_version": 2
+          },
+          "expect": "REJECT_UNSUPPORTED_SCHEMA"
+        }
+      ]
+    },
+    {
+      "id": "CV-03",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "kind": "unknown"
+          },
+          "expect": "REJECT_UNKNOWN_KIND"
+        },
+        {
+          "input": {
+            "action": "unknown"
+          },
+          "expect": "REJECT_UNKNOWN_ACTION"
+        },
+        {
+          "input": {
+            "state": "unknown"
+          },
+          "expect": "REJECT_UNKNOWN_STATE"
+        }
+      ]
+    },
+    {
+      "id": "CV-04",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "job_id": ""
+          },
+          "expect": "REJECT_INVALID_ID"
+        },
+        {
+          "input": {
+            "job_id": "../outside"
+          },
+          "expect": "REJECT_INVALID_ID"
+        },
+        {
+          "input": {
+            "job_id": "00000000-0000-4000-8000-00000000000G"
+          },
+          "expect": "REJECT_INVALID_ID"
+        }
+      ]
+    },
+    {
+      "id": "CV-05",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "field_length_bytes": 256
+          },
+          "expect": "VALID_BOUND_ONLY"
+        },
+        {
+          "input": {
+            "field_length_bytes": 257
+          },
+          "expect": "REJECT_FIELD_LIMIT"
+        },
+        {
+          "input": {
+            "payload_length_bytes": 65537
+          },
+          "expect": "REJECT_PAYLOAD_LIMIT"
+        }
+      ]
+    },
+    {
+      "id": "CV-06",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "algorithm": "sha256",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expect": "VALID_DIGEST_SHAPE_ONLY"
+        },
+        {
+          "input": {
+            "algorithm": "sha1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expect": "REJECT_ARTIFACT_ALGORITHM"
+        },
+        {
+          "input": {
+            "algorithm": "sha256",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expect": "REJECT_DIGEST_LENGTH"
+        },
+        {
+          "input": {
+            "algorithm": "sha256",
+            "digest": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+          },
+          "expect": "REJECT_DIGEST_ENCODING"
+        }
+      ]
+    },
+    {
+      "id": "CV-07",
+      "task_refs": [
+        "T007",
+        "T008",
+        "T011"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "now": 1000,
+            "expires_at": 999
+          },
+          "expect": "REJECT_EXPIRED"
+        },
+        {
+          "input": {
+            "now": 1000,
+            "expires_at": 1000
+          },
+          "expect": "REJECT_EXPIRED"
+        },
+        {
+          "input": {
+            "now": 1000,
+            "expires_at": 1001
+          },
+          "expect": "VALID_TIME_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "CV-08",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "starts_at": 2000,
+            "expires_at": 1000
+          },
+          "expect": "REJECT_INTERVAL"
+        },
+        {
+          "input": {
+            "quantity_decimal": "-1"
+          },
+          "expect": "REJECT_NEGATIVE"
+        },
+        {
+          "input": {
+            "quantity_decimal": "18446744073709551616"
+          },
+          "expect": "REJECT_U64_OVERFLOW"
+        }
+      ]
+    },
+    {
+      "id": "CV-09",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "from": "DRAFT",
+            "to": "RUNNING"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "DRAFT",
+            "to": "APPROVED"
+          },
+          "expect": "REJECT_EDGE"
+        }
+      ]
+    },
+    {
+      "id": "CV-10",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "from": "PAUSED",
+            "to": "RUNNING"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "BLOCKED",
+            "to": "RUNNING"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "BLOCKED",
+            "to": "READY",
+            "previous_state": "DRAFT",
+            "reauthorization_evidence": null
+          },
+          "expect": "REJECT_PREREQUISITE"
+        }
+      ]
+    },
+    {
+      "id": "CV-11",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "from": "DENIED",
+            "to": "READY"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "FAILED",
+            "to": "READY"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "CANCELLED",
+            "to": "READY"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "INCONCLUSIVE",
+            "to": "READY"
+          },
+          "expect": "REJECT_EDGE"
+        },
+        {
+          "input": {
+            "from": "ROLLED_BACK",
+            "to": "READY"
+          },
+          "expect": "REJECT_EDGE"
+        }
+      ]
+    },
+    {
+      "id": "CV-12",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "from": "RELEASED",
+            "to": "RUNNING"
+          },
+          "expect": "REJECT_EDGE"
+        }
+      ]
+    },
+    {
+      "id": "CV-13",
+      "task_refs": [
+        "T007",
+        "T008",
+        "T028",
+        "T029"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "approval_artifact": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "candidate_artifact": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "expect": "REJECT_DIGEST_MISMATCH"
+        },
+        {
+          "input": {
+            "approval_policy": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "current_policy": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "expect": "REJECT_DIGEST_MISMATCH"
+        },
+        {
+          "input": {
+            "approval_evidence": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "current_evidence": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "expect": "REJECT_DIGEST_MISMATCH"
+        }
+      ]
+    },
+    {
+      "id": "CV-14",
+      "task_refs": [
+        "T007",
+        "T008"
+      ],
+      "vectors": [
+        {
+          "input": {
+            "from": "READY",
+            "to": "UNKNOWN"
+          },
+          "expect": "REJECT_UNKNOWN_STATE"
+        },
+        {
+          "input": {
+            "from": "READY",
+            "to": "RUNNING",
+            "validation_context": null
+          },
+          "expect": "REJECT_MISSING_CONTEXT"
+        }
+      ]
+    }
+  ]
+}
