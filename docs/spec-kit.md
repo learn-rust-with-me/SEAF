@@ -37,3 +37,6 @@ Run `python3 scripts/traceability_review.py --root .` on a reviewed, immutable c
 
 ## Exact canonical Entity.field citation regression checks
 Supplemental scripts/traceability_review.py now checks each proposed canonical Entity.field in data-model.md against its cited implementation tasks, not just aggregate FR/SC/task ID coverage. Twenty local synthetic tests passed (five additional field mapping cases), source blobs matched the locally executed Python files. No claim of official Spec Kit Analyze or independent trusted acceptance; T002 and SPEC-01 remain open.
+
+## Official CLI attempt on 2026-12-09
+On an isolated nonprivileged authoring container, `uv tool install --offline 'specify-cli==1.4.9'` was attempted and failed: Specify CLI 1.4.9 is not in the local package cache and outbound package registry/DNS access is unavailable. No installation, extension hook or official `/speckit.analyze` ran; **T002 remains OPEN**. Use the existing pinned upstream instructions in an approved network-enabled development environment and capture its real results. Candidate-only manual analysis/traceability regression tests are supplemental, not a replacement.

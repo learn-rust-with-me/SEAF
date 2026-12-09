@@ -77,3 +77,6 @@ Added `scripts/traceability_review.py` and `scripts/tests/test_traceability_revi
 
 ## Canonical field traceability regression — candidate-only
 Added five synthetic tests and explicit canonical Entity.field implementing-task citations to the supplemental traceability checker. Twenty Python synthetic tests passed in local container before push. New HEAD requires its own CI; no Rust runtime, mandatory CI workflow, policy, protected verifier or task completion flags changed. This does not close SPEC-01/T002 or SEC-02.
+
+## Verified CI at exact merged-preparation HEAD (historical)
+For PR #1 candidate HEAD `8c23b813e55f691d50836c78280eda19d183a7cf` (merge of PR #4 into the feature branch), the GitHub Actions run [48271298801](https://github.com/learn-rust-with-me/SEAF/actions/runs/48271298801) completed **SUCCESS**, all four mandatory jobs: Specification integrity, Rust locked build and tests, Dependency security and Secret scanning. GitHub read-back confirmed base `6e44637e29e1b830aa0b3d4a087be7075281b3b7` and two open SEC-02/SPEC-01 threads. This evidence applies only to that commit; any newer documentation commit requires its own CI. The owner-controlled trusted gate, actual host, official Specify integration and manual L2 approval remain pending. No task marks advanced.
