@@ -90,7 +90,8 @@ pub(crate) fn print_report() {
         None
     };
     let controllers = if linux {
-        read_bounded("/sys/fs/cgroup/cgroup.controllers").and_then(|input| parse_controllers(&input))
+        read_bounded("/sys/fs/cgroup/cgroup.controllers")
+            .and_then(|input| parse_controllers(&input))
     } else {
         None
     };

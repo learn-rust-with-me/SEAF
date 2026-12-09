@@ -50,3 +50,8 @@ Status: **BOOTSTRAP_CI_PASSED_ADMIN_GATES_PENDING**. Local environment has no Ru
 - T001 preparation: read-only Rust host-inventory command and parser/CLI tests authored; no execution or authorization. The output remains UNVERIFIED, does not replace real-host evidence or admin approval. T001 remains open.
 - T007/T008 preparation: 14 draft fixture groups, 38 example vectors, for later test-first implementation; no contract runtime or T007/T008 PASS claim. T001/T002/T005 prerequisites remain unchanged.
 - New-head CI required. Current container lacks rustc/cargo/rustfmt; new Rust tests have not been run locally. No change to constitution, CI, permissions, lockfile, trusted core or runtime placeholders. No merge or release.
+
+## Host inventory CI formatting remediation
+- Run https://github.com/learn-rust-with-me/SEAF/actions/runs/48246969467, source a35d7683a5aac3e92ea89ea309bc6c5a453a07a3: completed with 3/4 jobs successful. Specification integrity, Dependency security and Secret scanning passed. Rust job 148107735295 failed at cargo fmt --all -- --check; check/clippy/test were skipped.
+- Applied exactly the four line-wrapping changes reported by Rustfmt in host_inventory.rs and cli.rs. Verified whitespace-only Rust changes; no behavior, test assertions, dependency, CI configuration or policy changes. New-head CI required; no claim of 16 passing tests until observed.
+- Owner requested merge after passing CI and continued development. Independent review, ruleset/administrative prerequisites, actual host verification and pinned Spec Kit CLI status remain separate acceptance conditions. No automatic bypass, deployment, release or execution enablement.

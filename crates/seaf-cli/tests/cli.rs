@@ -63,11 +63,20 @@ fn host_inventory_never_asserts_readiness_or_execution() {
     assert!(result.status.success());
     let text = String::from_utf8_lossy(&result.stdout);
     assert!(text.lines().any(|line| line == "readiness=UNVERIFIED"));
-    assert!(text.lines().any(|line| line == "autonomous_execution=false"));
+    assert!(
+        text.lines()
+            .any(|line| line == "autonomous_execution=false")
+    );
     assert!(text.lines().any(|line| line == "disk_quota=UNVERIFIED"));
-    assert!(text.lines().any(|line| line == "cgroup_enforcement=UNVERIFIED"));
+    assert!(
+        text.lines()
+            .any(|line| line == "cgroup_enforcement=UNVERIFIED")
+    );
     assert!(text.lines().any(|line| line.starts_with("os=")));
-    assert!(text.lines().any(|line| line.starts_with("available_parallelism=")));
+    assert!(
+        text.lines()
+            .any(|line| line.starts_with("available_parallelism="))
+    );
     assert!(text.lines().all(|line| {
         let Some((key, _)) = line.split_once('=') else {
             return false;
