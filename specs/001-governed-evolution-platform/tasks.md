@@ -14,9 +14,11 @@ description: "Task list for governed evolution platform implementation"
 - [ ] T001 Confirm greenfield baseline, admin approvals and host/resource assumptions in docs/baseline.md.
 - [ ] T002 Pin reviewed Spec Kit release and configure templates/workflow in .specify/ without overwriting approved docs.
 - [x] T003 Create workspace and pin toolchain in Cargo.toml and rust-toolchain.toml; generate genuine Cargo.lock.
-- [ ] T004 [P] Add CI format/check/clippy/test --locked and security checks in .github/workflows/ci.yml.
+- [x] T004 [P] Add CI format/check/clippy/test --locked and security checks in .github/workflows/ci.yml.
 - [ ] T005 [P] Document required branch rules and admin-only CI/evaluator changes in docs/github-governance.md; verify externally.
-- [ ] T006 Run CI baseline and store real evidence in docs/bootstrap-evidence.md; no fabricated PASS.
+- [x] T006 Run CI baseline and store real evidence in docs/bootstrap-evidence.md; no fabricated PASS.
+
+**Phase 1 checkpoint**: T003/T004/T006 verified for source head efe72ea (run 48244643313). T001/T002/T005 remain open. Contract test cases are prepared in [validation matrix](contracts/validation-matrix.md); Phase 2 implementation and execution gates are not authorized by a CI pass alone.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 - [ ] T007 Write contract schema, validation and state-transition tests in crates/seaf-contracts/tests/contracts.rs.

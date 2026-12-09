@@ -1,6 +1,6 @@
 # Bootstrap v0.1.0 evidence
 
-Status: **AWAITING_SECURITY_RECHECK_AND_ADMIN_REVIEW**. Local environment has no Rust/Cargo/Specify; build and test evidence originates from GitHub Actions.
+Status: **BOOTSTRAP_CI_PASSED_ADMIN_GATES_PENDING**. Local environment has no Rust/Cargo/Specify; build and test evidence originates from GitHub Actions.
 
 ## Specification baseline
 - PR #1 open, draft; main remains 6e44637e29e1b830aa0b3d4a087be7075281b3b7.
@@ -19,11 +19,11 @@ Status: **AWAITING_SECURITY_RECHECK_AND_ADMIN_REVIEW**. Local environment has no
 - Initial PR run https://github.com/learn-rust-with-me/SEAF/actions/runs/48233256702: Specification integrity PASS; Rust and Dependency security jobs intentionally failed Require committed Cargo.lock before tool installation. Not a code failure; do not report overall PASS for that run.
 - Runner reported a Node.js action runtime deprecation warning; pin updates should be separately reviewed. This did not fail bootstrap.
 
-## Next gates
-1. Check exact new commit and full CI: specification integrity, locked Rust checks, dependency audit/deny and secret scan.
-2. Record actual CI run/job outcomes, resolve failures without weakening gates.
-3. Obtain outstanding admin approval, actual deployment host/resource checks and pinned Specify CLI initialization/analyze.
-4. Do not merge/release or enable runtime execution. T004/T006 remain open until CI evidence is available; T001/T002/T005 pending prerequisites.
+## Remaining acceptance gates
+1. T001: administrator approval of constitution/scope and actual deployment host/resource profile. See [host readiness](host-readiness.md).
+2. T002: reviewed Specify CLI initialization and official workflow/analyze; pinned template checks are not the CLI.
+3. T005: independently verify GitHub main ruleset, required check contexts and reviewer separation.
+4. T004 and T006 are complete for the observed bootstrap baseline below. Later commits require their own CI. No merge, release, autonomous execution or Foundation implementation until remaining applicable gates are accepted.
 
 ## CI incident — 2026-12-09
 - Exact source: e73bfc2f8983726d33da8b1b25adfa684041a1e0.
@@ -32,4 +32,15 @@ Status: **AWAITING_SECURITY_RECHECK_AND_ADMIN_REVIEW**. Local environment has no
 - Dependency security job 148062648048: tools installed successfully; cargo audit completed before cargo deny failed to parse RUSTSEC-2026-0124 due to unsupported CVSS version 4.0. This is a scanner compatibility failure, not proof of a vulnerability in SEAF or proof that dependencies are free of vulnerabilities.
 - Maintainer-authorized remediation on the same draft PR: pin cargo-deny 0.22.3 (release 2026-12-03, upstream https://github.com/EmbarkStudios/cargo-deny/tree/0.22.3, release commit ad2e4bfa0993badcdc05f40041a967f181494886). Upstream Cargo.toml requires Rust 1.95.0, compatible with pinned 1.99.0. Upstream advisory parser https://github.com/EmbarkStudios/cargo-deny/blob/0.22.3/src/advisories/helpers/parse.rs stores CVSS metadata as a string, rather than parsing the score version with the old rustsec dependency. Upstream changelog records its replacement of rustsec parsing in 0.19.1.
 - Keep cargo audit --deny warnings and cargo deny --locked check; add separate named steps, version output and lockfile immutability check. Set unmaintained and unsound scope to all and ignore to empty; preserve yanked deny, license allowlist, bans and source restrictions. Do not suppress the advisory or use a stale database. No change to application code, Cargo.lock, constitution, runtime permissions or protected branch.
-- New security-tool pin is a candidate remediation, not a verified PASS until its full CI completes. T004/T006 remain pending. T001/T002/T005 and all runtime gates remain open. Independent review required before merge or release.
+- At the time of this incident report, the new security-tool pin was awaiting verification. See the subsequent successful run below. T001/T002/T005 and all runtime gates remain open. Independent review required before merge or release.
+
+## Verified full CI baseline — 2026-12-09
+- Source head: efe72ea096dedf1587a58a152cd24f2ebe72738c.
+- Run: https://github.com/learn-rust-with-me/SEAF/actions/runs/48244643313 — completed SUCCESS.
+- [Specification integrity](https://github.com/learn-rust-with-me/SEAF/actions/runs/48244643313/job/148099978921): PASS.
+- [Rust locked build and tests](https://github.com/learn-rust-with-me/SEAF/actions/runs/48244643313/job/148099979320): PASS; fmt, check, clippy, test and lockfile unchanged. Job logs confirm 8 passed, 0 failed.
+- [Dependency security](https://github.com/learn-rust-with-me/SEAF/actions/runs/48244643313/job/148099979393): PASS. Log reports Cargo Audit 0.22.1, Cargo Deny 0.22.3, 1629 advisories loaded from live RustSec DB, eight workspace packages scanned, and "advisories ok, bans ok, licenses ok, sources ok". Lockfile unchanged. No ignore added.
+- [Secret scanning](https://github.com/learn-rust-with-me/SEAF/actions/runs/48244643313/job/148099979573): PASS.
+- Non-blocking diagnostics: unused MIT allowlist entry (no matching Cargo dependency) and checkout action Node.js 20 deprecation notice. Retain intentional allowlist; review action upgrade separately. These diagnostics do not prove absence of all security risk.
+- Read-back PR head/base confirmed: PR #1 draft/open; base main unchanged at 6e44637e29e1b830aa0b3d4a087be7075281b3b7.
+- T003, T004, T006 complete for this baseline. T001, T002 and T005 remain pending. The follow-up commit records evidence and prepares specifications only; its own CI is required. No application runtime tests, independent reviewer approval or real host enforcement were performed.

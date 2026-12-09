@@ -2,13 +2,13 @@
 
 **Branch**: `001-governed-evolution-platform` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from /specs/001-governed-evolution-platform/spec.md
-**Status**: Draft; chưa chạy lệnh Spec Kit CLI hoặc build.
+**Status**: Draft; Bootstrap CI PASS trên source efe72ea (run 48244643313); chưa chạy Spec Kit CLI/analyze, chưa nghiệm thu quản trị hoặc runtime.
 
 ## Summary
 Rust control plane + Supervisor độc lập + worker cách ly + verifier riêng. Ba đối tượng tiến hóa dùng chung job lifecycle, GitHub assimilation là pipeline nguồn có kiểm chứng. MVP bắt đầu bằng fixture/mocked provider, sau đó mới mở quyền repo và model theo approval. Mọi promotion được quản trị chấp thuận.
 
 ## Technical Context
-- **Language/Version**: Rust stable, edition 2024 (pin version thực tế ở bootstrap sau khi xác minh toolchain); Python/C++ qua IPC/WASM khi được duyệt.
+- **Language/Version**: Rust 1.99.0, edition 2024 (pinned and verified in Bootstrap CI); Python/C++ qua IPC/WASM khi được duyệt.
 - **Primary Dependencies**: Tokio, serde, tracing, SQLite (driver chọn sau audit); Wasmtime/WIT cho plugin; Linux cgroups v2/systemd và microVM hoặc sandbox backend có policy. Không tự tải/cài dependency theo đề xuất AI.
 - **Storage**: SQLite transactional ledger/registry; content-addressed artifact store, log và verification evidence nằm ngoài quyền ghi worker; secret broker riêng.
 - **Testing**: cargo fmt/check/clippy/test --locked sau khi lockfile thật được tạo; property tests, safe adversarial fixtures, audit/deny/Gitleaks, benchmark Criterion; Lean 4/Kani theo thuộc tính có spec.
@@ -57,8 +57,8 @@ docs/
 **Structure Decision**: bắt đầu 8 crate vì ranh giới tiến trình và trách nhiệm; không tạo hàng chục crate trước khi cần. TCB artifacts deploy riêng, account riêng, policy read-only đối với worker. Source path separation đơn thuần không đủ để cách ly.
 
 ## Phases & gates
-1. Setup: tạo workspace, pin toolchain, lockfile thật, CI và protected-branch request.
-2. Foundation: contract typed, persistence, threat model, Supervisor/broker/runner handshake, deny default.
+1. Setup: workspace, toolchain, lockfile và CI đã kiểm chứng tại baseline; còn xác minh host, Specify CLI và protected-branch rules.
+2. Foundation: contract typed theo [validation matrix](contracts/validation-matrix.md), persistence, threat model, Supervisor/broker/runner handshake, deny default; chỉ bắt đầu implementation khi Setup được nghiệm thu.
 3. US1/US2: kiểm thử cách ly/hạn mức trên Linux test host; gate fail closed.
 4. US3: project fixture → spec → candidate → independent evaluation → draft PR/approval dry-run → rollback drill.
 5. US4: phân tích nguồn chỉ đọc; thử nghiệm 2 nguồn đã kiểm tra license và provenance.

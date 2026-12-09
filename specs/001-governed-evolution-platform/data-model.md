@@ -25,7 +25,7 @@ Dự kiến lưu transactional metadata trong SQLite; artifact/evidence content-
 
 ## State machine
 DRAFT → AUTHORIZED → QUARANTINED (if external source) → READY → RUNNING → VERIFYING → REVIEW_PENDING → APPROVED → RELEASED (admin action only) → ROLLED_BACK if necessary.
-Terminal/alternate states: DENIED, BLOCKED, FAILED, CANCELLED, INCONCLUSIVE, PAUSED. Resume requires valid lease, grant, budget and policy. Any stale digest/approval returns to review. Stop/revocation disallows promotion; worker never writes verifier/approval state.
+Terminal outcomes for an unreleased job attempt: DENIED, FAILED, CANCELLED, INCONCLUSIVE. BLOCKED is non-running and requires explicit re-evaluation by the Supervisor; PAUSED is resumable only through revalidation, reconciliation of usage and a fresh valid lease. ROLLED_BACK is terminal for that release record. RELEASED permits only a separately authorized recovery operation, not a return to execution. Any changed candidate/evidence/policy digest invalidates approval; independent review is required again. Stop/revocation disallows promotion; worker never writes verifier/approval state. The proposed detailed transition tests are in [validation matrix](contracts/validation-matrix.md).
 
 ## Persistence / recovery
 Transactions reserve budget and lease together; reconcile running jobs after restart; unknown usage conservatively charged until resolved. All mutation endpoints idempotent; no double release or double refund. Store input, evaluator and artifact digest; test crash injection with harmless fixtures.

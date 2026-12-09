@@ -3,7 +3,7 @@
 Draft interface contract; not a running API. MVP local CLI + authenticated broker IPC. No public listener by default. JSON/RPC schema will be implemented in seaf-contracts with strict validation, versioned envelopes and max payload limits.
 
 ## Envelope
-request_id, schema_version, actor_id (from authenticated identity, not trusted from payload), grant_id, project_id, policy_digest, idempotency_key, action, payload. Supervisor validates identity, target, allowed action, expiry, policy version and budget before dispatch. Responses: status, reason_code, audit_id, evidence_refs; never include secrets.
+request_id, schema_version, grant_id, project_id, policy_digest, idempotency_key, action, payload. The effective actor_id belongs to trusted transport/session context, not to the untrusted request body. Any optional claimed actor identifier is non-authoritative and a mismatch must be denied. Supervisor validates identity, target, allowed action, expiry, policy version and budget before dispatch. Responses: status, reason_code, audit_id, evidence_refs; never include secrets.
 
 | Operation | Authorized role | Input / output |
 |---|---|---|
@@ -28,4 +28,4 @@ Output: bounded candidate diff, structured metrics/logs, artifact digest. Treat 
 WASM components use WIT interfaces with allowlisted imports; IPC workers run outside trusted process. Native modules never loaded into Supervisor; runtime selection cannot downgrade isolation.
 
 ## Contract tests
-Reject malformed/oversized fields, path traversal, unapproved target/ref, expired grants, replayed approval, digest mismatch, budget oversubscription, untrusted evaluation report. Fixture tests use inert content and simulated secrets only.
+Reject malformed/oversized fields, path traversal, unapproved target/ref, expired grants, replayed approval, digest mismatch, budget oversubscription, untrusted evaluation report. Fixture tests use inert content and simulated secrets only. See [validation matrix](validation-matrix.md) for the proposed T007/T008 test-first contract boundaries and later enforcement tasks. No validation function by itself grants execution authority.
