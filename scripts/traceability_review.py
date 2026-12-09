@@ -31,7 +31,7 @@ def _take_ids(cell, kind):
     return out
 
 
-def inspect(spec, tasks, matrix, fixtures, evidence):
+def inspect(spec, tasks, matrix, fixtures, evidence, data_model=None):
     issues = []
 
     def fail(cond, reason):
@@ -111,6 +111,23 @@ def inspect(spec, tasks, matrix, fixtures, evidence):
     except (ValueError, KeyError, TypeError, AttributeError):
         issues.append("INVALID_FIXTURE_CATALOG")
 
+    # Optional constrained-field citation audit: exact Entity.field references only.
+    # A field merely appearing somewhere in tasks is not an implementing citation;
+    # it must appear in a task declared for that field in data-model.md.
+    if data_model is not None:
+        field_rows = re.findall(r"^\|\s*([A-Z][A-Za-z0-9]+\.[a-z][a-z0-9_]*)\s*\|([^|]*)\|([^|]*)\|", data_model, re.M)
+        fail(bool(field_rows), "CANONICAL_FIELD_TABLE_MISSING")
+        task_text = {task_id: tail for _, task_id, tail in task_rows}
+        seen_fields = set()
+        for field, constraint, task_refs in field_rows:
+            fail(field not in seen_fields, "DUPLICATE_CANONICAL_FIELD: " + field)
+            seen_fields.add(field)
+            refs = set(re.findall(r"T\d{3}", task_refs))
+            fail(bool(refs) and refs <= task_set, "INVALID_CANONICAL_FIELD_TASKS: " + field)
+            fail(len(constraint.strip()) >= 12, "CANONICAL_FIELD_CONSTRAINT_UNSPECIFIED: " + field)
+            fail(any(field in task_text.get(task_id, "") for task_id in refs),
+                 "CANONICAL_FIELD_NOT_CITED_BY_IMPLEMENTING_TASK: " + field)
+
     completed = [task_id for checked, task_id, _ in task_rows if checked.lower() == "x"]
     for task_id in completed:
         fail(bool(re.search(r"(?<![A-Z\d])" + re.escape(task_id) + r"(?!\d)", evidence)),
@@ -140,7 +157,8 @@ def main():
         problems = inspect(_read(spec / "spec.md"), _read(spec / "tasks.md"),
                            _read(spec / "contracts/validation-matrix.md"),
                            json.loads(_read(spec / "contracts/fixtures-v1.json")),
-                           _read(root / "docs/bootstrap-evidence.md"))
+                           _read(root / "docs/bootstrap-evidence.md"),
+                           _read(spec / "data-model.md"))
     except (OSError, UnicodeError, TypeError, ValueError, KeyError):
         print("BLOCKED: INVALID_INPUT_OR_DOCUMENT")
         return 2

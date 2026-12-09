@@ -94,5 +94,31 @@ class ReviewTests(unittest.TestCase):
         self.assertIn('STORY_TASK_MISMATCH: US2', self.check())
 
 
+    def test_canonical_field_exact_citation(self):
+        self.data[1] = self.data[1].replace('T008 task', 'T008 validate Approval.expiry')
+        model = '| Approval.expiry | UTC Unix seconds exclusive | T008/T029 |'
+        self.assertEqual(inspect(*self.data, data_model=model), [])
+
+    def test_canonical_field_without_implementing_citation(self):
+        model = '| Approval.expiry | UTC Unix seconds exclusive | T008/T029 |'
+        self.assertIn('CANONICAL_FIELD_NOT_CITED_BY_IMPLEMENTING_TASK: Approval.expiry',
+                      inspect(*self.data, data_model=model))
+
+    def test_canonical_field_unknown_task(self):
+        model = '| Approval.expiry | UTC Unix seconds exclusive | T099 |'
+        self.assertIn('INVALID_CANONICAL_FIELD_TASKS: Approval.expiry',
+                      inspect(*self.data, data_model=model))
+
+    def test_duplicate_canonical_field(self):
+        self.data[1] = self.data[1].replace('T008 task', 'T008 validate Approval.expiry')
+        model = '| Approval.expiry | UTC Unix seconds exclusive | T008 |\n' * 2
+        self.assertIn('DUPLICATE_CANONICAL_FIELD: Approval.expiry',
+                      inspect(*self.data, data_model=model))
+
+    def test_missing_canonical_field_table(self):
+        self.assertIn('CANONICAL_FIELD_TABLE_MISSING',
+                      inspect(*self.data, data_model='# No typed fields'))
+
+
 if __name__ == '__main__':
     unittest.main()
