@@ -23,14 +23,14 @@ description: "Task list for governed evolution platform implementation"
 **Governance order**: T005 → T001 → T002 before Phase 2. L0/L1 owner review record; L2 independent evidence and admin-only decision. No gate waived or task completed by this amendment.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
-- [ ] T007 Write contract schema, validation and state-transition tests in crates/seaf-contracts/tests/contracts.rs.
-- [ ] T008 Implement versioned job/grant/policy/evidence types in crates/seaf-contracts/src/lib.rs.
-- [ ] T009 Write ledger/crash/idempotency tests in crates/seaf-store/tests/recovery.rs.
-- [ ] T010 Implement SQLite migrations and transactional storage in migrations/0001_init.sql and crates/seaf-store/src/lib.rs.
-- [ ] T011 Write broker authentication, grant expiry/revocation and deny tests in crates/seaf-supervisor/tests/auth.rs.
-- [ ] T012 Implement separate admin-managed Supervisor and policy broker in crates/seaf-supervisor/src/{main,policy}.rs.
-- [ ] T013 Write worker/evaluator identity and untrusted-output tests in crates/seaf-verifier/tests/trust.rs.
-- [ ] T014 Implement worker and separate verifier skeleton in crates/seaf-worker/src/main.rs and crates/seaf-verifier/src/main.rs; deny execution until US1/US2 gates.
+- [ ] T007 Write contract schema, validation and state-transition tests for EvolutionJob.id/kind/state, CapabilityGrant.actor_id/expiry, PolicyVersion.digest, Candidate.artifact_digest, Evidence.digest and Approval.expiry in crates/seaf-contracts/tests/contracts.rs; pure shape validation, never authority.
+- [ ] T008 Implement pure versioned EvolutionJob, CapabilityGrant, PolicyVersion, Candidate, Evidence and Approval types with canonical Entity.field bounds from data-model.md in crates/seaf-contracts/src/lib.rs; no runtime grant.
+- [ ] T009 Write ledger/crash/idempotency tests for ResourceBudget.cpu_time_ms and ResourceBudget.daily_cpu_core_ms accounting in crates/seaf-store/tests/recovery.rs.
+- [ ] T010 Implement SQLite migrations and atomic ResourceBudget.cpu_time_ms/daily_cpu_core_ms reserve/settle in migrations/0001_init.sql and crates/seaf-store/src/lib.rs; no crash or day rollover budget reset.
+- [ ] T011 Write broker authentication tests for CapabilityGrant.actor_id/expiry, PolicyVersion.digest and Approval.reviewer identity, including revocation and fail-closed cases in crates/seaf-supervisor/tests/auth.rs.
+- [ ] T012 Implement admin-managed Supervisor/policy broker checking authenticated CapabilityGrant.actor_id/expiry, EvolutionJob.state and PolicyVersion.digest in crates/seaf-supervisor/src/{main,policy}.rs; candidate identity claims are untrusted.
+- [ ] T013 Write candidate/worker versus authenticated verifier identity tests for Evidence.digest and Evaluation.gate_verdict in crates/seaf-verifier/tests/trust.rs.
+- [ ] T014 Implement separated worker/verifier skeletons for Evidence.digest and Evaluation.gate_verdict in crates/seaf-worker/src/main.rs and crates/seaf-verifier/src/main.rs; deny execution until US1/US2 verified.
 **Checkpoint**: Contracts, persistence, deny-by-default and independent identities reviewed; no real execution yet.
 
 ## Phase 3: User Story 1 — Security & Trust (P1)
@@ -46,8 +46,8 @@ description: "Task list for governed evolution platform implementation"
 ## Phase 4: User Story 2 — Resource envelope (P1)
 **Goal**: enforce hard budgets, hardware detection and safe fallback.
 **Independent test**: bounded synthetic load, crash/restart.
-- [ ] T021 [P] [US2] Write quota, child process, restart accounting tests in crates/seaf-supervisor/tests/budget.rs.
-- [ ] T022 [US2] Implement atomic reserve/settle and CPU/RAM/PID/time/disk enforcement with required controllers in crates/seaf-supervisor/src/budget.rs and crates/seaf-runtime/src/linux.rs.
+- [ ] T021 [P] [US2] Write quota/child-process/restart accounting tests for ResourceBudget.cpu_time_ms, daily_cpu_core_ms, ram_bytes, disk_bytes, pid_count and wall_time_ms in crates/seaf-supervisor/tests/budget.rs.
+- [ ] T022 [US2] Implement atomic reserve/settle and OS enforcement for ResourceBudget.cpu_time_ms/daily_cpu_core_ms/ram_bytes/disk_bytes/pid_count/wall_time_ms across managed process trees in crates/seaf-supervisor/src/budget.rs and crates/seaf-runtime/src/linux.rs.
 - [ ] T023 [US2] Implement hardware capability profile and portable fallback in crates/seaf-runtime/src/hardware.rs.
 - [ ] T024 [US2] Implement bounded admission, checkpoint and overload pause in crates/seaf-orchestrator/src/lib.rs.
 - [ ] T025 [US2] Run stop/limit/restart tests on approved Linux host; capture SC-002/010 in docs/resource-evidence.md.
@@ -56,8 +56,8 @@ description: "Task list for governed evolution platform implementation"
 ## Phase 5: User Story 3 — Application Evolution (P1)
 - [ ] T026 [P] [US3] Write fixture-based candidate, regression, forged evidence and rollback tests in crates/seaf-orchestrator/tests/application.rs.
 - [ ] T027 [US3] Implement project registry and scoped Git worktree/PR broker in crates/seaf-orchestrator/src/application.rs; no auto merge.
-- [ ] T028 [US3] Implement independent evaluator, pinned baseline/holdout and gate evidence in crates/seaf-verifier/src/main.rs.
-- [ ] T029 [US3] Implement digest-bound approval, release dry-run and rollback record in crates/seaf-supervisor/src/policy.rs and crates/seaf-store/src/lib.rs.
+- [ ] T028 [US3] Implement independent evaluator, pinned holdout and authenticated Evaluation.gate_verdict and immutable Evidence.digest in crates/seaf-verifier/src/main.rs.
+- [ ] T029 [US3] Implement digest-bound Approval.expiry/reviewer, Evaluation.gate_verdict, Evidence.digest, release dry-run and rollback in crates/seaf-supervisor/src/policy.rs and crates/seaf-store/src/lib.rs.
 - [ ] T030 [US3] Implement local admin CLI status/submit/stop in crates/seaf-cli/src/main.rs.
 - [ ] T031 [US3] Run fixture success/failure and rollback drills; record SC-003/008 in docs/application-evidence.md.
 **Checkpoint**: MVP demo is useful without real GitHub mutation or model training.

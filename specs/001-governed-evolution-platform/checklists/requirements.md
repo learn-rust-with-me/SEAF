@@ -20,3 +20,5 @@
 - [ ] Confirm effective branch rules, required CI, applicable formal reviews, owner decision and separated developer/Worker/verifier privileges (ADR-0001).
 - [ ] Execute mandatory tests and collect evidence; all SC verified before release.
 - [ ] Owner-managed independent verification of threat model and recovery drill outside candidate control; fulfill applicable L2 review requirements.
+
+- [ ] Owner approves the proposed canonical Entity.field constraints and implementing-task citations before T008; pure validation is not authorization.

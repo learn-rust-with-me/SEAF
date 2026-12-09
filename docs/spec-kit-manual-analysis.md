@@ -40,3 +40,6 @@ No missing numbered FR/SC/T ID was found in this *structural* pass; this does no
 2. SPEC-01/T002: refine typed field schema and semantic traceability; install reviewed Specify CLI v1.4.9 in an approved isolated environment and run its supported agent-integrated /speckit.analyze. Review its output separately. This report does not close SPEC-01.
 3. T001: owner reviews the exact Constitution and obtains read-only inventory from the intended Linux host, then approves the measured resource envelope.
 4. Once applicable prerequisites actually pass, reconsider merge and proceed with T007–T008 test-first Foundation in a new branch; no autonomous execution or automatic promotion before US1/US2/runtime gates.
+
+## Proposed remediation to S-01, not accepted by owner
+The new candidate data-model table and explicit task citations map constrained Entity.field requirements to implementation tasks. These edits are unapproved design proposals only; the exact types, actual host resource limits and independent verifier must be reviewed before T008. They do not replace pinned official Spec Kit Analyze or prove running tests.
