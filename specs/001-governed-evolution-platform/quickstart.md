@@ -1,0 +1,16 @@
+# Phase 1 Quickstart — implementation and validation
+
+## Current status
+Documentation only. The branch contains no implemented CLI or Cargo workspace at this checkpoint. Commands below are planned acceptance steps after corresponding tasks complete, not commands already executed.
+
+1. Review Constitution, spec, plan, threat model and tasks; approve policy and resource defaults.
+2. Clone authorized branch locally: git clone --branch 001-governed-evolution-platform https://github.com/learn-rust-with-me/SEAF.git
+3. Pin and install reviewed GitHub Spec Kit release using its upstream instructions: https://github.com/github/spec-kit. Do not overwrite docs; use version-appropriate command names. Use constitution/specify/plan/tasks/analyze workflows, then implement approved tasks.
+4. On authorized Linux test host verify cgroup v2 controllers, disk quota enforcement, optional KVM and CPU features. Missing required controls = BLOCKED. Do not execute untrusted source to test setup.
+5. Complete tasks T001–T025 before real AI/code execution. Generate real Cargo.lock and verify: cargo fmt --all -- --check; cargo check --workspace --locked; cargo clippy --workspace --all-targets --locked -- -D warnings; cargo test --workspace --locked. Run security tools and fixture tests specified by tasks.
+6. Planned CLI: seaf doctor; seaf project register (admin); seaf job submit --dry-run; seaf status; seaf stop. These names are design targets, not available binaries yet.
+7. Run US3 using local inert fixture and mock provider; inspect evidence, budget, approval denial and rollback drill. Only then request scoped repo/provider access.
+8. Run US4–US8 independently per tasks; record actual output, commit SHA, logs/evidence digests, host profile, metrics and CI run link. Report BLOCKED for missing prerequisites. Do not merge or deploy automatically.
+
+## Acceptance handover
+Admin reviews security controls, successful stop/rollback drills, explicit target allowlist, resource policy, provider data permissions and signed evidence. No genuine workload until US1/US2 gates pass. Branch protection/required checks must be independently verified, not assumed from this document.
