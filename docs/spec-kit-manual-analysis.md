@@ -43,3 +43,6 @@ No missing numbered FR/SC/T ID was found in this *structural* pass; this does no
 
 ## Proposed remediation to S-01, not accepted by owner
 The new candidate data-model table and explicit task citations map constrained Entity.field requirements to implementation tasks. These edits are unapproved design proposals only; the exact types, actual host resource limits and independent verifier must be reviewed before T008. They do not replace pinned official Spec Kit Analyze or prove running tests.
+
+## Canonical field coverage follow-up
+All 18 proposed canonical Entity.field names now appear exactly in task descriptions, including SourceSnapshot.commit_sha in T032/T033. This is proposal-level textual reference coverage, not validated contract code or trusted semantic approval; original T001/T002/T005 and S-01 owner review remain pending.
