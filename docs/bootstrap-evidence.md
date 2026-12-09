@@ -1,6 +1,6 @@
 # Bootstrap v0.1.0 evidence
 
-Status: **BOOTSTRAP_CI_PASSED_ADMIN_GATES_PENDING**. Local environment has no Rust/Cargo/Specify; build and test evidence originates from GitHub Actions.
+Status: **REVIEW_REMEDIATION_ADMIN_GATES_PENDING**. Local environment has no Rust/Cargo/Specify; build and test evidence originates from GitHub Actions.
 
 ## Specification baseline
 - PR #1 open, draft; main remains 6e44637e29e1b830aa0b3d4a087be7075281b3b7.
@@ -55,3 +55,13 @@ Status: **BOOTSTRAP_CI_PASSED_ADMIN_GATES_PENDING**. Local environment has no Ru
 - Run https://github.com/learn-rust-with-me/SEAF/actions/runs/48246969467, source a35d7683a5aac3e92ea89ea309bc6c5a453a07a3: completed with 3/4 jobs successful. Specification integrity, Dependency security and Secret scanning passed. Rust job 148107735295 failed at cargo fmt --all -- --check; check/clippy/test were skipped.
 - Applied exactly the four line-wrapping changes reported by Rustfmt in host_inventory.rs and cli.rs. Verified whitespace-only Rust changes; no behavior, test assertions, dependency, CI configuration or policy changes. New-head CI required; no claim of 16 passing tests until observed.
 - Owner requested merge after passing CI and continued development. Independent review, ruleset/administrative prerequisites, actual host verification and pinned Spec Kit CLI status remain separate acceptance conditions. No automatic bypass, deployment, release or execution enablement.
+
+## QA-01 — Verified host-inventory CI (2026-12-09)
+- Exact reviewed HEAD: 7606354988d2187af306e579203cff7b9e6d1597; base main: 6e44637e29e1b830aa0b3d4a087be7075281b3b7. HEAD tree from commit creation: 7a726dded05ecf6c8068e96c912dded3da618ab5.
+- PR CI run [48250209596](https://github.com/learn-rust-with-me/SEAF/actions/runs/48250209596) completed SUCCESS. Runner checkout logs identify synthetic merge commit f40234fdd76275307b7948dd9167f6a59cca6aa6 and exact HEAD/base pair. GitHub compare HEAD to that merge preview returned ahead=1, behind=0, zero changed files. The merge-preview tree object ID was not separately returned by the connector; file-tree equivalence was checked by comparison. This is not a real merge into main.
+- [Rust job 148118443418](https://github.com/learn-rust-with-me/SEAF/actions/runs/48250209596/job/148118443418): fmt, check, clippy, test and unchanged lockfile PASS. Logs: 7 host-inventory unit tests + 6 CLI integration tests + 3 blocked-start tests = 16 passed, 0 failed, 0 ignored.
+- [Specification job 148118443334](https://github.com/learn-rust-with-me/SEAF/actions/runs/48250209596/job/148118443334), [Gitleaks job 148118443407](https://github.com/learn-rust-with-me/SEAF/actions/runs/48250209596/job/148118443407), [Dependency job 148118443105](https://github.com/learn-rust-with-me/SEAF/actions/runs/48250209596/job/148118443105): all completed SUCCESS.
+- SEC-03 follow-up: security-tool installation log shows yanked pin-project-lite 0.2.16 and serde/serde_core/serde_derive 1.0.229 in tool dependency lockfiles. Application Cargo.lock scan passed, but that does not assess the installed tools' entire dependency closure. Independently review tool provenance, locked dependency graphs and replacement releases; do not suppress warnings or silently upgrade trusted scanners. This finding remains open.
+- PR #1 is now open, not draft, not merged. Technical review [6255932618](https://github.com/learn-rust-with-me/SEAF/pull/1#pullrequestreview-6255932618) is COMMENT with technical REQUEST_CHANGES, not independent human approval.
+- The above results apply only to source 7606354988d2187af306e579203cff7b9e6d1597, not any subsequent remediation commit. Earlier pending entries describe historical runs. T001/T002/T005 remain open; CI success does not establish Bootstrap acceptance or resource/security enforcement.
+- SPEC-01 supplemental tool: tests were authored before implementation; initial import failed because the new module did not exist (not a behavioral red result). Local Python unit test discovery then ran 10 synthetic tests, all passed. Tested source Git blob 871bb1b499dc37986fc5784ce35933d3eecbe747; tested test Git blob e8e701043f6484663a9306568d3a9bb5a79075e8. See docs/spec-kit.md for limits. No official Specify CLI execution, live governance test, new Rust execution or independent acceptance claimed.
