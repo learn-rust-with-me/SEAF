@@ -16,3 +16,6 @@ Create eight scaffold crates matching plan, dependency-free read-only CLI, three
 
 ## Status
 T001 baseline recorded; deployment host and final approvals pending. T002 templates pinned, CLI pending. T003 scaffold and genuine Cargo.lock produced by Cargo 1.99.0; SHA-256 independently matched, eight bootstrap tests passed. T004 workflow authored, run results pending. T005 governance documented, rule enforcement unverified. T006 awaits complete CI and evidence. T003 is complete; other setup tasks remain open pending their own evidence.
+
+## CI incident follow-up
+Run 48233441714: specification, Rust build/tests and secret scanning passed; dependency security failed due to the old Cargo Deny parser rejecting CVSS 4.0. Candidate remediation pins Cargo Deny 0.22.3; no gate disabled. See bootstrap-evidence.md. Final CI and administrative approval remain pending.

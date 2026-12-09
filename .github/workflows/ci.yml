@@ -70,11 +70,17 @@ jobs:
       - name: Install pinned audit tools
         run: |
           cargo install cargo-audit --version '=0.22.1' --locked --no-default-features
-          cargo install cargo-deny --version '=0.18.5' --locked
-      - name: Scan dependencies
+          cargo install cargo-deny --version '=0.22.3' --locked
+      - name: Record security tool versions
         run: |
-          cargo audit --deny warnings
-          cargo deny --locked check
+          cargo audit --version
+          cargo deny --version
+      - name: RustSec dependency audit
+        run: cargo audit --deny warnings
+      - name: Dependency license, advisory, ban and source checks
+        run: cargo deny --locked check
+      - name: Verify lock unchanged
+        run: git diff --exit-code -- Cargo.lock
 
   secrets:
     name: Secret scanning
