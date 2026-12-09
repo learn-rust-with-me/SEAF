@@ -3,6 +3,15 @@
 Status: **PENDING_HOST_AND_OWNER_EVIDENCE**. The GitHub runner is not the user's deployment host. Do not infer readiness from CI or the following inventory.
 
 ## Read-only inventory
+
+Bootstrap now includes a candidate Rust diagnostic command (CI verification pending on its source commit):
+
+```sh
+cargo run -p seaf-cli --locked --offline -- host-inventory
+```
+
+It reports OS/architecture, available process parallelism (not physical core count), total RAM KiB reported by Linux, root cgroup controller presence and whether the KVM path exists. It reads only fixed locations with bounded input, does not launch subprocesses, does not install anything, does not send information externally, and never prints hostnames, user names, raw paths or environment variables. It always reports `readiness=UNVERIFIED`, `autonomous_execution=false`, `disk_quota=UNVERIFIED` and `cgroup_enforcement=UNVERIFIED`. Missing/unsupported information is `unknown`. No actual KVM access, cgroup delegation or quota enforcement is established. On non-Linux, Linux-specific values are unknown. Extra arguments are rejected. The shell inventory below is still needed for free disk/filesystem and other host evidence. Use only after local toolchain installation and code review by the administrator; do not run on an unapproved host.
+
 Run on the intended Linux host, as the intended non-privileged service account, from the authorized working directory. These commands do not install software, change OS settings, access secrets, or start workloads.
 
 ```sh

@@ -60,6 +60,9 @@ Write Rust tests in crates/seaf-contracts/tests/contracts.rs before implementing
 | CV-24 | Revoked/stopped job requests promotion | Deny | T019/T029 |
 | CV-25 | New digest or changed policy after approval | Revoke stale approval; independent review | T028/T029 |
 
+## Draft machine-readable inputs
+[fixtures-v1.json](fixtures-v1.json) contains 14 case groups and 38 inert example vectors for CV-01–CV-14. Canonical UUID form, SHA-256 representation, 256-byte field and 65536-byte payload bounds are **proposed** design inputs awaiting review, not runtime policy. The catalog does not execute validation or demonstrate T007 red / T008 green; CV-10 includes a blocked-draft shortcut rejection example for the subsequent detailed state model. No operational contract code is introduced.
+
 ## Acceptance and sequencing
 - T007: tests written first and observed failing for missing expected behavior; no artificial PASS.
 - T008: implementation satisfies pure contract tests, fmt/check/clippy/test with committed lockfile; no new operational endpoints. Keep deny-by-default process placeholders and existing eight Bootstrap tests.

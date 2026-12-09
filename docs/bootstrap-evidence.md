@@ -44,3 +44,9 @@ Status: **BOOTSTRAP_CI_PASSED_ADMIN_GATES_PENDING**. Local environment has no Ru
 - Non-blocking diagnostics: unused MIT allowlist entry (no matching Cargo dependency) and checkout action Node.js 20 deprecation notice. Retain intentional allowlist; review action upgrade separately. These diagnostics do not prove absence of all security risk.
 - Read-back PR head/base confirmed: PR #1 draft/open; base main unchanged at 6e44637e29e1b830aa0b3d4a087be7075281b3b7.
 - T003, T004, T006 complete for this baseline. T001, T002 and T005 remain pending. The follow-up commit records evidence and prepares specifications only; its own CI is required. No application runtime tests, independent reviewer approval or real host enforcement were performed.
+
+## Follow-up baseline and preparatory code
+- Source 423f88222d815d3714ff2a9f1d7ce434f093df44, run https://github.com/learn-rust-with-me/SEAF/actions/runs/48245584010: all four jobs completed successfully.
+- T001 preparation: read-only Rust host-inventory command and parser/CLI tests authored; no execution or authorization. The output remains UNVERIFIED, does not replace real-host evidence or admin approval. T001 remains open.
+- T007/T008 preparation: 14 draft fixture groups, 38 example vectors, for later test-first implementation; no contract runtime or T007/T008 PASS claim. T001/T002/T005 prerequisites remain unchanged.
+- New-head CI required. Current container lacks rustc/cargo/rustfmt; new Rust tests have not been run locally. No change to constitution, CI, permissions, lockfile, trusted core or runtime placeholders. No merge or release.

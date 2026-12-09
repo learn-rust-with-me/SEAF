@@ -1,11 +1,13 @@
 //! Read-only bootstrap CLI; does not authorize or run any job.
 #![forbid(unsafe_code)]
 
+mod host_inventory;
+
 use std::{ffi::OsStr, process::ExitCode};
 
 fn help() {
     println!("SEAF bootstrap");
-    println!("Usage: seaf [status | --version | --help]");
+    println!("Usage: seaf [status | host-inventory | --version | --help]");
     println!("Job execution, provider access and release are disabled.");
 }
 
@@ -31,6 +33,10 @@ fn main() -> ExitCode {
         }
         Some("--version" | "-V") => {
             println!("seaf {}", env!("CARGO_PKG_VERSION"));
+            ExitCode::SUCCESS
+        }
+        Some("host-inventory") => {
+            host_inventory::print_report();
             ExitCode::SUCCESS
         }
         Some("status") => {
