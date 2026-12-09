@@ -57,6 +57,6 @@ Budget includes managed descendants and related local model workload; reserve ho
 | Resource envelope | Explicit approved limits, reserve for primary workloads | Pending |
 | Provider/data policy | Allowed providers/data boundaries; zero API budget until approval | Pending |
 | T002 Specify | Reviewed pinned CLI setup and analyze results | Pending |
-| T005 GitHub governance | Independently verified main ruleset and named check contexts/reviewer roles | Pending |
+| T005 GitHub governance | Independently verified main ruleset, named checks, applicable reviews and separated owner/development credentials | Pending |
 
-Owner approval is distinct from a request to continue development. This checklist is not a signed approval or an implementation of any security mechanism. Update T001/T002/T005 only after their actual evidence is recorded. Bootstrap CI was verified on efe72ea via run 48244643313; no deployment or autonomous execution has been authorized.
+The solo owner can provide administrative decisions personally; AI cannot fill those decisions. Selecting a governance model is not evidence of host readiness or approval of resource defaults. This checklist is not a signed approval or an implementation of any security mechanism. Update T001/T002/T005 only after their actual evidence is recorded. Bootstrap CI was verified on efe72ea via run 48244643313; no deployment or autonomous execution has been authorized.

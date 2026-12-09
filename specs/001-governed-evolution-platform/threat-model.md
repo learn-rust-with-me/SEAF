@@ -21,3 +21,6 @@ Supervisor outage, missing sandbox enforcement, unverified source, stale grant, 
 
 ## Residual risks
 Scanners, formal proofs, signatures and sandboxing cannot guarantee absence of vulnerabilities. Host/kernel/hypervisor and provider remain trusted dependencies. Sandbox configuration, runtime vulnerabilities, side channels and benchmark overfitting require periodic review. No automatic weakening or bypass to improve benchmark. No live malware, attack automation or unapproved security testing in this feature.
+
+## Solo developer governance risk
+One human performing multiple roles increases accidental credential conflation and self-certification risk. Keep owner administration credentials, trusted evaluator/policy/acceptance data and release authority outside development/Worker write domains. Routine owner review is not independent runtime evidence. Candidate CI cannot certify its own changes. L2 follows a separate owner-managed review path. Verify denial of unauthorized mutations in harmless fixtures; if separation cannot be established, deny execution/promotion. ADR-0001 does not relax this threat model.

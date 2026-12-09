@@ -16,3 +16,6 @@ Trạng thái: **Proposed**. Các phiên bản là mốc kế hoạch mới cho 
 | v1.0.0 | Unified Evolution Platform | Tất cả gate bắt buộc PASS; phê duyệt phát hành và kiểm thử phục hồi |
 
 P0: an toàn và giới hạn tài nguyên trước khi chạy code AI. P1: development + assimilation + AI configuration + polyglot. P2: tối ưu model local có cấp quyền, nền tảng OS khác, nghiên cứu kiến trúc. Không xây kernel riêng hoặc huấn luyện foundation model trong MVP.
+
+## Governance xuyên suốt milestone
+ADR-0001 đề xuất Lightweight Solo Developer Governance: owner quyết định, PR theo L0/L1/L2, CI bắt buộc và verifier ngoài quyền candidate. T005 → T001 → T002 trước Foundation. Không giảm điều kiện bảo mật, ngân sách, quarantine, stop, rollback hay phê duyệt release ở bất kỳ phiên bản nào. Xem docs/github-governance.md.

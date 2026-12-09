@@ -28,3 +28,6 @@ Local synthetic tests:
 python -m unittest discover -s scripts/tests -v
 ```
 Observed 10 passed. Cases include changed requirement text with unchanged FR ID, missing/duplicate fixture groups, missing external evidence record, invalid manifest, symlink and unchanged snapshot. See bootstrap-evidence.md for exact tested blobs. No change to mandatory CI or acceptance criteria. SPEC-01 remains partially remediated until an independent reviewer validates semantic traceability and completes the pinned official workflow (T002); SEC-02 remains pending actual independent gate enforcement.
+
+## Solo development workflow
+Retain the pinned Spec Kit workflow. Use one concise owner acceptance record per PR and L0/L1/L2 risk tiers (ADR-0001). L2 requires separate owner-controlled review and evidence; AI advice is not formal approval. Snapshot hashes are not semantic approval. T002 requires actual approved initialization/analyze, not merely choosing the solo model.

@@ -44,3 +44,6 @@ Tài liệu được soạn thủ công theo cấu trúc mẫu; chưa cài hoặ
 
 ## Remaining validation
 Admin xác nhận OS/CPU/RAM/disk, KVM/cgroup controllers, baseline workload, ngưỡng chất lượng, provider/data policy và quyền GitHub. Chưa xác nhận khả năng admin cấu hình branch protection hoặc chạy remote host. Chưa đánh giá license từng nguồn. Chặn thực thi thật nếu thiếu điều kiện.
+
+## Governance decision
+ADR-0001 proposes Lightweight Solo Developer Governance instead of multiple human reviews for every ordinary PR. Independent authority is established by distinct privileges, trusted verifier and externally controlled evidence, not additional AI personas. Actual required reviews and technical/runtime gates remain. Owner acceptance and effective configuration must be verified.

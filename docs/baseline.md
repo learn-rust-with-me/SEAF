@@ -19,3 +19,6 @@ T001 baseline recorded; deployment host and final approvals pending. T002 templa
 
 ## CI incident follow-up
 Run 48233441714: specification, Rust build/tests and secret scanning passed; dependency security failed due to the old Cargo Deny parser rejecting CVSS 4.0. Candidate remediation pins Cargo Deny 0.22.3; no gate disabled. See bootstrap-evidence.md. Full baseline CI subsequently passed in run 48244643313. Administrative approval and host evidence remain pending. See host-readiness.md.
+
+## Solo governance migration (proposed)
+Owner requested Lightweight Solo Developer Governance. See ADR-0001 and docs/github-governance.md. Same human may review ordinary changes and administer separated trusted components; runtime/admin/verification authority remains independent from AI/Worker. Exact constitution amendment, Ruleset enforcement and privilege separation remain pending (T005/T001), as does T002. No resource limits, task completion or runtime permissions changed.

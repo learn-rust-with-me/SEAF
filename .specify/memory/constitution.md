@@ -1,6 +1,6 @@
 # SEAF Constitution
 
-**Version**: 1.0.0 (đề xuất, chờ chủ repository phê duyệt) | **Date**: 2026-12-09
+**Version**: 2.0.0 (đề xuất theo yêu cầu của owner; chờ phê duyệt revision chính xác) | **Date**: 2026-12-09
 
 ## Core Principles
 
@@ -25,9 +25,12 @@ Pin toolchain, dependency, source SHA, model/config, input digest, seed và eval
 ### VII. Specification-first, incremental delivery
 Dùng Spec Kit: constitution → specify → clarify (khi cần) → plan → tasks → analyze → implement → verify. Mỗi feature có user story độc lập, FR/SC định danh, tasks theo story, test và traceability. Mỗi increment chỉ được nghiệm thu bằng bằng chứng thực tế, không đánh dấu PASS khi chưa chạy. Ưu tiên kiến trúc đơn giản, tách module khi có ranh giới tin cậy hoặc nhu cầu đo được.
 
-## Development and governance
-- Branch riêng, PR review, required CI và bảo vệ main; không force push, không tự merge.
-- Không sửa CI/gates/CODEOWNERS do agent kiểm soát; reviewer quản trị riêng xác minh chính sách.
-- Mọi ngoại lệ phải do chủ hệ thống chấp thuận, có lý do và thời hạn; không ngoại lệ cho nguyên tắc NON-NEGOTIABLE.
-- Phiên bản constitution thay đổi theo SemVer; cập nhật spec/plan/checklist liên quan và lưu lịch sử. Chỉ chủ hệ thống phê duyệt.
-- Đây là constitution thiết kế, chưa phải cơ chế thực thi. Không kích hoạt autonomous execution trước khi hard gates được nghiệm thu.
+## Development and governance — Lightweight Solo Developer Governance
+- Một Project Owner (con người) có thể kiêm developer và administrator; phải tách phiên làm việc, credential và quyền quản trị khỏi AI/Worker. Sự độc lập bắt buộc là độc lập về quyền, verifier và nguồn evidence khỏi candidate; không giả lập reviewer thứ hai bằng AI.
+- Branch riêng, PR, CI bắt buộc, kiểm tra diff và bảo vệ main. Owner quyết định merge thủ công trên revision chính xác. Agent không tự approve, merge, dismiss review, bypass rules, deploy hay release.
+- L0: tài liệu thông thường; L1: mã thông thường ngoài trust boundary; L2: governance, policy, CI, CODEOWNERS, evaluator, acceptance fixtures, Supervisor, verifier, dependency/toolchain tác động gate, quyền, host, sandbox và release. Mixed/unknown impact = L2.
+- L0/L1: owner có thể review và xác nhận một mình nếu Ruleset hiện hành cho phép, sau CI thực tế và xử lý findings. AI review chỉ tư vấn, không phải GitHub human approval. Không hạ required approvals hay CODEOWNERS để vượt rule đang có.
+- L2: owner quản trị trong phiên riêng, spec/impact, kiểm thử và evidence độc lập với candidate, review/phê duyệt gắn digest, rollback. Giữ các yêu cầu reviewer thực tế; thiếu độc lập về quyền/evidence thì BLOCKED. Candidate không được sửa hoặc tự xác nhận gate.
+- Giữ nguyên CI, không force push/deletion, không bypass, không tự cấp quyền. Mọi ngoại lệ do owner chấp thuận có lý do và thời hạn; không ngoại lệ cho NON-NEGOTIABLE. Không đánh dấu hard gate PASS chỉ từ tài liệu.
+- Chi tiết: [GitHub governance](../../docs/github-governance.md), [ADR-0001](../../docs/decisions/0001-lightweight-solo-governance.md).
+- Version 2.0.0 đề xuất vì thay đổi quy trình review thông thường. Owner review exact revision trước khi có hiệu lực; giữ nguyên bảy Core Principles. Đây chưa phải cơ chế thực thi. Không kích hoạt autonomous execution trước khi hard gates được nghiệm thu.

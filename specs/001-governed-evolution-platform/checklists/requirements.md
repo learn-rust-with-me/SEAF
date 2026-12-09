@@ -17,6 +17,6 @@
 - [ ] Confirm project-specific baseline, acceptance thresholds, provider/data retention and license policy.
 - [ ] Install/pin Spec Kit CLI and verify templates/workflow without overwriting docs.
 - [ ] Run Spec Kit analyze or equivalent traceability review, resolve inconsistencies.
-- [ ] Confirm branch protection, required CI, trusted reviewer and admin identity.
+- [ ] Confirm effective branch rules, required CI, applicable formal reviews, owner decision and separated developer/Worker/verifier privileges (ADR-0001).
 - [ ] Execute mandatory tests and collect evidence; all SC verified before release.
-- [ ] Independent review of threat model and recovery drill.
+- [ ] Owner-managed independent verification of threat model and recovery drill outside candidate control; fulfill applicable L2 review requirements.

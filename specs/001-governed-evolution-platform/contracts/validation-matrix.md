@@ -20,7 +20,7 @@ Transitions are explicit and default-deny. No execution-related transition is ex
 | READY | RUNNING | Valid lease and budget; verified isolation; explicit runtime grant |
 | RUNNING | VERIFYING | Candidate recorded, worker stopped/reconciled; trusted evaluation requested |
 | VERIFYING | REVIEW_PENDING | Complete independent gate evidence, exact digest binding |
-| REVIEW_PENDING | APPROVED | Independent authorized human approval bound to evidence/artifact/policy, expiry |
+| REVIEW_PENDING | APPROVED | Authorized human owner/admin approval independent of candidate/Worker, bound to independently verified evidence/artifact/policy and expiry |
 | APPROVED | RELEASED | Separate admin release approval, verified recovery snapshot and revalidation |
 | RELEASED | ROLLED_BACK | Separate authorized recovery operation |
 | Eligible pre-release states | BLOCKED / PAUSED | Fail closed or stop with reconciliation; no work or promotion |

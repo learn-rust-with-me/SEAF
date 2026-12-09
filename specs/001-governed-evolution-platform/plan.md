@@ -57,7 +57,7 @@ docs/
 **Structure Decision**: bắt đầu 8 crate vì ranh giới tiến trình và trách nhiệm; không tạo hàng chục crate trước khi cần. TCB artifacts deploy riêng, account riêng, policy read-only đối với worker. Source path separation đơn thuần không đủ để cách ly.
 
 ## Phases & gates
-1. Setup: workspace, toolchain, lockfile và CI đã kiểm chứng tại baseline; còn xác minh host, Specify CLI và protected-branch rules.
+1. Setup: workspace, toolchain, lockfile và CI đã kiểm chứng tại baseline; T005 solo governance/effective rules/credential separation, T001 host/owner acceptance, T002 pinned Specify workflow, theo thứ tự.
 2. Foundation: contract typed theo [validation matrix](contracts/validation-matrix.md), persistence, threat model, Supervisor/broker/runner handshake, deny default; chỉ bắt đầu implementation khi Setup được nghiệm thu.
 3. US1/US2: kiểm thử cách ly/hạn mức trên Linux test host; gate fail closed.
 4. US3: project fixture → spec → candidate → independent evaluation → draft PR/approval dry-run → rollback drill.
@@ -67,6 +67,9 @@ docs/
 8. US7: runtime WIT/IPC, hardware discovery, portable vs optimized benchmark.
 9. US8: bounded search, Pareto, failure memory, convergence; không tự chỉnh policy.
 10. Polish: security review, recovery drill, reproducible artifacts, docs; tách feature specs tiếp theo.
+
+## Solo governance
+Áp dụng ADR-0001 cho mọi phase. Owner kiêm developer nhưng phiên/quyền quản trị và verifier/evidence tách khỏi AI/Worker. L0/L1 dùng acceptance record ngắn; L2 yêu cầu owner-controlled review, independent evidence và rollback. Giữ CI và actual required reviews; không tự chứng nhận gate. Amendment v2.0.0 chưa có hiệu lực.
 
 ## Release strategy
 CI xác minh exact commit và artifact. Verifier tin cậy ghi evidence ngoài candidate. Approval gắn digest, baseline, policy/evaluator version và expiry. Thay đổi bất kỳ đầu vào làm mất hiệu lực approval. Release broker có credential riêng, mặc định dry-run; production release do quản trị viên duyệt, rollback kiểm thử cả schema/data. Không dùng PR workflow chứa mã chưa tin cậy để ký release hoặc đọc secret.

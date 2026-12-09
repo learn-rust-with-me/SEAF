@@ -29,3 +29,6 @@ Terminal outcomes for an unreleased job attempt: DENIED, FAILED, CANCELLED, INCO
 
 ## Persistence / recovery
 Transactions reserve budget and lease together; reconcile running jobs after restart; unknown usage conservatively charged until resolved. All mutation endpoints idempotent; no double release or double refund. Store input, evaluator and artifact digest; test crash injection with harmless fixtures.
+
+## Solo governance clarification
+One human owner may hold developer and administrator roles; authorization, credentials/session and write domains remain separate. Actor/reviewer are authenticated identities, not claimed strings. AI cannot issue Approval or Evidence on behalf of owner/verifier. Ordinary PR owner review is not runtime Approval, release authorization or independent verifier evidence. L2 remains digest-bound and independently verified. See ADR-0001. No lifecycle or permission change.

@@ -14,7 +14,7 @@ request_id, schema_version, grant_id, project_id, policy_digest, idempotency_key
 | RunCandidate | Supervisor | job id, approved sandbox profile, lease → run handle |
 | ReportEvaluation | independent verifier | candidate digest, baseline, evaluator version, metrics, hard gate verdict → evidence id |
 | RequestReview | orchestrator | candidate digest, evidence → review id |
-| Approve | independent human reviewer/admin | artifact and policy/evaluator digests, expiry, action → approval id |
+| Approve | authorized human owner/admin independent of candidate/Worker authority | artifact and policy/evaluator digests, expiry, action → approval id |
 | Release | admin/release broker | approval id, artifact, tested snapshot → release record |
 | Stop | admin/Supervisor | job/project/global scope → revoked leases, stop report |
 | GetStatus | authorized viewer | job id → state, usage, evidence, audit id |
@@ -29,3 +29,6 @@ WASM components use WIT interfaces with allowlisted imports; IPC workers run out
 
 ## Contract tests
 Reject malformed/oversized fields, path traversal, unapproved target/ref, expired grants, replayed approval, digest mismatch, budget oversubscription, untrusted evaluation report. Fixture tests use inert content and simulated secrets only. See [validation matrix](validation-matrix.md) for the proposed T007/T008 test-first contract boundaries and later enforcement tasks. No validation function by itself grants execution authority.
+
+## Governance clarification
+Owner-led routine Git review grants no API action or runtime permission. The same human may administer distinct trusted roles; AI/Worker cannot mint approval or verifier evidence. Approval is bound to exact inputs and required independent verification. Actual required GitHub reviews and runtime gates remain mandatory. No operational endpoint added by ADR-0001.

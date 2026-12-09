@@ -15,10 +15,12 @@ description: "Task list for governed evolution platform implementation"
 - [ ] T002 Pin reviewed Spec Kit release and configure templates/workflow in .specify/ without overwriting approved docs.
 - [x] T003 Create workspace and pin toolchain in Cargo.toml and rust-toolchain.toml; generate genuine Cargo.lock.
 - [x] T004 [P] Add CI format/check/clippy/test --locked and security checks in .github/workflows/ci.yml.
-- [ ] T005 [P] Document required branch rules and admin-only CI/evaluator changes in docs/github-governance.md; verify externally.
+- [ ] T005 [P] Verify Lightweight Solo Developer Governance (ADR-0001), effective main rules, mandatory checks, owner-controlled credential/evaluator separation and actual enforcement in docs/github-governance.md; retain applicable approvals.
 - [x] T006 Run CI baseline and store real evidence in docs/bootstrap-evidence.md; no fabricated PASS.
 
 **Phase 1 checkpoint**: T003/T004/T006 verified for source head efe72ea (run 48244643313). T001/T002/T005 remain open. Contract test cases are prepared in [validation matrix](contracts/validation-matrix.md); Phase 2 implementation and execution gates are not authorized by a CI pass alone.
+
+**Governance order**: T005 → T001 → T002 before Phase 2. L0/L1 owner review record; L2 independent evidence and admin-only decision. No gate waived or task completed by this amendment.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 - [ ] T007 Write contract schema, validation and state-transition tests in crates/seaf-contracts/tests/contracts.rs.

@@ -5,6 +5,9 @@ Nền tảng Rust nghiên cứu và phát triển phần mềm có kiểm chứn
 ## Trạng thái
 Repository độc lập khởi tạo từ 6e44637e29e1b830aa0b3d4a087be7075281b3b7; đang bootstrap v0.1.0 trên PR #1. Có workspace scaffold và CLI chỉ đọc; thực thi tiến hóa bị khóa. Cargo.lock do Cargo 1.99.0 tạo đã được xác minh; 8/8 bài kiểm thử scaffold PASS trong bootstrap workflow. Full baseline CI PASS (runs 48244643313 and 48245584010, sources efe72ea and 423f882); nghiệm thu quản trị, môi trường host, Supervisor và sandbox còn thiếu.
 
+## Governance
+SEAF sử dụng mô hình đề xuất **Lightweight Solo Developer Governance** xuyên suốt vòng đời: owner quyết định merge thủ công, AI review tư vấn, L0/L1/L2, CI bắt buộc và verifier độc lập. Xem [governance](docs/github-governance.md), [ADR-0001](docs/decisions/0001-lightweight-solo-governance.md), [PR acceptance record](docs/pr-acceptance-record.md). Chưa có hiệu lực trước khi owner nghiệm thu và xác minh Ruleset.
+
 ## Tài liệu
 - [Constitution](.specify/memory/constitution.md) — nguyên tắc bắt buộc.
 - [Roadmap](ROADMAP.md) — lộ trình theo cổng nghiệm thu.
