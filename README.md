@@ -3,7 +3,7 @@
 Nền tảng Rust nghiên cứu và phát triển phần mềm có kiểm chứng, trong ngân sách phần cứng và quyền hạn do quản trị viên quy định.
 
 ## Trạng thái
-Repository độc lập khởi tạo từ 6e44637e29e1b830aa0b3d4a087be7075281b3b7; đang bootstrap v0.1.0 trên PR #1. Có workspace scaffold và CLI chỉ đọc; thực thi tiến hóa bị khóa. Chưa nghiệm thu Cargo.lock, CI, Supervisor hay sandbox.
+Repository độc lập khởi tạo từ 6e44637e29e1b830aa0b3d4a087be7075281b3b7; đang bootstrap v0.1.0 trên PR #1. Có workspace scaffold và CLI chỉ đọc; thực thi tiến hóa bị khóa. Cargo.lock do Cargo 1.99.0 tạo đã được xác minh; 8/8 bài kiểm thử scaffold PASS trong bootstrap workflow. Full CI, Supervisor và sandbox chưa nghiệm thu.
 
 ## Tài liệu
 - [Constitution](.specify/memory/constitution.md) — nguyên tắc bắt buộc.
@@ -30,5 +30,5 @@ License: Apache-2.0. Mọi mã nguồn bên thứ ba phải được kiểm tra 
 
 ## Bootstrap (chưa nghiệm thu)
 - [Baseline](docs/baseline.md) · [Spec Kit setup](docs/spec-kit.md) · [GitHub governance](docs/github-governance.md) · [Evidence](docs/bootstrap-evidence.md)
-- Sau khi Cargo.lock thật được commit: cargo test --workspace --locked --offline; cargo run -p seaf-cli --locked -- status.
+- Kiểm tra workspace với lockfile đã commit: cargo test --workspace --locked --offline; cargo run -p seaf-cli --locked -- status.
 - Trạng thái BLOCKED là thiết kế có chủ đích. Không có agent/runtime thực thi trong bản scaffold.

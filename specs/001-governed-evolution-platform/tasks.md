@@ -13,7 +13,7 @@ description: "Task list for governed evolution platform implementation"
 ## Phase 1: Setup (Shared Infrastructure)
 - [ ] T001 Confirm greenfield baseline, admin approvals and host/resource assumptions in docs/baseline.md.
 - [ ] T002 Pin reviewed Spec Kit release and configure templates/workflow in .specify/ without overwriting approved docs.
-- [ ] T003 Create workspace and pin toolchain in Cargo.toml and rust-toolchain.toml; generate genuine Cargo.lock.
+- [x] T003 Create workspace and pin toolchain in Cargo.toml and rust-toolchain.toml; generate genuine Cargo.lock.
 - [ ] T004 [P] Add CI format/check/clippy/test --locked and security checks in .github/workflows/ci.yml.
 - [ ] T005 [P] Document required branch rules and admin-only CI/evaluator changes in docs/github-governance.md; verify externally.
 - [ ] T006 Run CI baseline and store real evidence in docs/bootstrap-evidence.md; no fabricated PASS.
